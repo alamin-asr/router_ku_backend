@@ -1,0 +1,5 @@
+ALTER TABLE workshop_registration
+
+ADD COLUMN name VARCHAR(255),
+ADD COLUMN email VARCHAR(255),
+ADD COLUMN discipline VARCHAR(255);

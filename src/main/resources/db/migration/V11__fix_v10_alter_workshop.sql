@@ -1,0 +1,7 @@
+ALTER TABLE workshop
+
+ADD COLUMN instructor VARCHAR(255),
+ADD COLUMN seats INTEGER DEFAULT 0 CHECK (seats >= 0),
+ADD COLUMN registered INTEGER DEFAULT 0 CHECK (registered >= 0),
+ADD COLUMN duration VARCHAR(100),
+ADD COLUMN level VARCHAR(50);
