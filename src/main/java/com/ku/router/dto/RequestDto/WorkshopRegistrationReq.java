@@ -8,6 +8,6 @@ public class WorkshopRegistrationReq {
     private  long workshopId;
     private  String name;
     private  String email;
-    private  String Discipine;
+    private  String discipline;
 
 }

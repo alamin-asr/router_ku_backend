@@ -41,6 +41,13 @@ public class AuthController {
         AuthResponse resp = authService.login(req);
         return ResponseEntity.ok(resp);
     }
+
+    @PostMapping("/create-profile")
+    public ResponseEntity<?> createProfile(MemberProfileRequest req){
+     String res=authService.createProfile(req);
+     return ResponseEntity.ok(res);
+    }
+
     @PostMapping("/update-password")
     @Operation(summary = "Update password")
     public ResponseEntity<String> updatePassword(@Valid @RequestBody UpdatePasswordRequest req) {

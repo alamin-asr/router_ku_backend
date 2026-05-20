@@ -46,6 +46,7 @@ public class SecurityConfig {
                                 "/api/auth/login",
                                 "/api/auth/forget-password",
                                 "/api/auth/reset-password",
+                                "/api/auth/create-profile",
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui.html",

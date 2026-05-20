@@ -2,6 +2,7 @@ package com.ku.router.service.impl;
 
 import com.ku.router.dto.RequestDto.WorkshopRegistrationReq;
 import com.ku.router.dto.RequestDto.WorkshopRequest;
+import com.ku.router.dto.ResponseDto.WorkshopRegisteredResponse;
 import com.ku.router.entity.User;
 import com.ku.router.entity.Workshop;
 import com.ku.router.entity.WorkshopRegistration;
@@ -64,7 +65,7 @@ public class WorkshopService {
         WorkshopRegistration registration=new WorkshopRegistration();
         registration.setName(req.getName());
         registration.setEmail(req.getEmail());
-        registration.setDiscipline(req.getDiscipine());
+        registration.setDiscipline(req.getDiscipline());
         registration.setUser(user);
         registration.setWorkshop(workshop);
         registration.setRegisteredAt(LocalDate.now());
@@ -90,5 +91,20 @@ public class WorkshopService {
 
     public Workshop getWorkshopbyId(Long id) {
         return workshopRepo.findById(id).orElseThrow(()-> new RuntimeException("Workshop not found"));
+    }
+
+    public List<WorkshopRegisteredResponse> getAllWorkshopRegistered() {
+
+        List<WorkshopRegistration> registrations =
+                workshopRegistrationRepo.findAll();
+
+        return registrations.stream().map(reg -> {
+            WorkshopRegisteredResponse response = new WorkshopRegisteredResponse();
+            response.setName(reg.getName());
+            response.setEmail(reg.getEmail());
+            response.setDiscipline(reg.getDiscipline());
+            response.setTitle(reg.getWorkshop().getTitle());
+            return response;
+        }).toList();
     }
 }
