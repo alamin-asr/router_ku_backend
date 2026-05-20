@@ -136,4 +136,25 @@ public class AuthService {
             redisTemplate.opsForValue().set("BLACKLIST:" + token, "true", Duration.ofMillis(remainingTime));
         }
     }
+
+    public String createProfile(MemberProfileRequest req) {
+//        User user=User.builder()
+//                .name(req.getName())
+//                .batch(req.getBatch())
+//                .department(req.getDiscipline())
+//                .phone(req.getPhone())
+//                .bio(req.getBio())
+//                .build();
+        System.out.println(req.getEmail());
+        User user=userRepository.findByEmail(req.getEmail())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        user.setName(req.getName());
+        user.setBatch(req.getBatch());
+        user.setDepartment(req.getDiscipline());
+        user.setPhone(req.getPhone());
+        user.setBio(req.getBio());
+        userRepository.save(user);
+        return "Profile created successfully";
+    }
 }

@@ -2,6 +2,7 @@ package com.ku.router.controller;
 
 import com.ku.router.dto.RequestDto.WorkshopRegistrationReq;
 import com.ku.router.dto.RequestDto.WorkshopRequest;
+import com.ku.router.dto.ResponseDto.WorkshopRegisteredResponse;
 import com.ku.router.entity.Workshop;
 import com.ku.router.entity.WorkshopRegistration;
 import com.ku.router.service.impl.WorkshopService;
@@ -40,6 +41,12 @@ public class WorkShopController {
     public ResponseEntity<List<Workshop>> getWorkshop(){
         List<Workshop> workshops=workshopService.getAllWorkshop();
         return ResponseEntity.ok(workshops);
+    }
+    @GetMapping("/getAll-workshopRegistered")
+    @Operation(summary = "Get all workshop registered")
+    public ResponseEntity<List<WorkshopRegisteredResponse>> getWorkshopRegistered() {
+        List<WorkshopRegisteredResponse> workshopRegistrations = workshopService.getAllWorkshopRegistered();
+        return ResponseEntity.ok(workshopRegistrations);
     }
 
     @GetMapping("/get-workshop/{id}")

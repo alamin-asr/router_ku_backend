@@ -27,4 +27,5 @@ public class Workshop extends Auditable<String>{
     private LocalDate date;
     private boolean isActive;
 
+
 }
