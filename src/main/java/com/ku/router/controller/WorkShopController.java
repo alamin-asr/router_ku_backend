@@ -63,4 +63,12 @@ public class WorkShopController {
          workshopService.workshopRegister(id,req);
         return ResponseEntity.ok("Registration successfull");
     }
+
+    @DeleteMapping("/delete/{id}")
+    @Operation(summary = "Delete a workshop")
+    public ResponseEntity<String> deleteWorkshop(@PathVariable Long id){
+        workshopService.deleteWorkshop(id);
+        return ResponseEntity.ok("Workshop deleted successfully");
+    }
+
 }

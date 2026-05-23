@@ -107,4 +107,11 @@ public class WorkshopService {
             return response;
         }).toList();
     }
+
+    public void deleteWorkshop(Long id) {
+        if(workshopRepo.existsById(id))
+          workshopRepo.deleteById(id);
+        else
+            throw new RuntimeException("Workshop id not found");
+    }
 }
