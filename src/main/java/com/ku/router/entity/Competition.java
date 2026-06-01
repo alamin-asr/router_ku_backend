@@ -1,9 +1,13 @@
 package com.ku.router.entity;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Getter
@@ -15,10 +19,14 @@ public class Competition extends Auditable<String>{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String title;
-    @Column(length = 2000)
+    private String teamSize;
+    private String prize;
+    private LocalDate startDate;
+    private LocalDate endDate;
     private String description;
-    private LocalDateTime startDate;
-    private LocalDateTime endDate;
     private boolean isActive;
+    @OneToMany(mappedBy = "competition", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference
+    private List<CompetitionCategory> categories = new ArrayList<>();
 
 }

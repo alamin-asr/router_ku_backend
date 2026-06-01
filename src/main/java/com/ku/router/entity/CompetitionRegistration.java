@@ -14,6 +14,9 @@ public class CompetitionRegistration extends Auditable<String>{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private String teamName;
+    private String leaderName;
+    private String phone;
     @ManyToOne
     @JoinColumn(name = "user_id")
     private User user;
