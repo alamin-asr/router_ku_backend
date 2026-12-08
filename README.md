@@ -68,7 +68,7 @@ Flyway application startup-এর সময় `src/main/resources/db/migration`-�
 | `/api/competitions` | Competition management ও competition registration |
 | `/api/workshop` | Workshop management ও workshop registration |
 
-API documentation-ийг Springdoc OpenAPI দিয়ে তৈরি করা হয়। Swagger UI এবং OpenAPI JSON-এর path `springdoc.swagger-ui.path` ও `springdoc.api-docs.path` properties দিয়ে নির্ধারিত হয়।
+Springdoc OpenAPI দিয়ে API documentation তৈরি করা হয়। Swagger UI এবং OpenAPI JSON-এর path `springdoc.swagger-ui.path` ও `springdoc.api-docs.path` properties দিয়ে নির্ধারিত হয়।
 
 ## Project structure
 
