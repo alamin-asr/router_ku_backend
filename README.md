@@ -1,82 +1,82 @@
 # KU Router Backend
 
-KU Router platform-এর backend REST API। এটি Spring Boot-এ তৈরি এবং user authentication, OTP verification, events, competitions, workshops ও registration-সহ platform-এর বিভিন্ন কার্যক্রম পরিচালনা করে।
+The backend REST API for the KU Router platform. Built with Spring Boot, it supports user authentication, OTP verification, events, competitions, workshops, and related registrations.
 
-## প্রযুক্তি
+## Technology Stack
 
 - Java 17
 - Spring Boot 3.3.4
-- Spring Web, Spring Security, Spring Data JPA
-- PostgreSQL ও Flyway database migrations
-- Redis (OTP data সংরক্ষণ)
+- Spring Web, Spring Security, and Spring Data JPA
+- PostgreSQL and Flyway database migrations
+- Redis for OTP data storage
 - JWT authentication
-- Spring Mail (OTP email পাঠাতে)
+- Spring Mail for sending OTP emails
 - Springdoc OpenAPI / Swagger UI
 
-## প্রয়োজনীয় সফটওয়্যার
+## Prerequisites
 
 - JDK 17+
 - PostgreSQL
 - Redis
 
-Maven Wrapper repository-তে আছে; আলাদাভাবে Maven ইনস্টল করা বাধ্যতামূলক নয়।
+The Maven Wrapper is included, so a separate Maven installation is not required.
 
-## চালু করার নিয়ম
+## Getting Started
 
-1. Repository clone করে project directory-তে যান।
-2. PostgreSQL database এবং Redis চালু করুন।
-3. `src/main/resources/application.properties`-এ নিচের configuration-গুলো আপনার environment অনুযায়ী সেট করুন:
+1. Clone the repository and change to the project directory.
+2. Start PostgreSQL and Redis.
+3. Configure the following properties in `src/main/resources/application.properties` for your environment:
 
-| Property | বর্ণনা |
+| Property | Description |
 | --- | --- |
 | `spring.datasource.url` | PostgreSQL connection URL |
 | `spring.datasource.username` / `spring.datasource.password` | Database credentials |
-| `spring.data.redis.host` / `spring.data.redis.port` | Redis connection |
-| `spring.mail.host` / `spring.mail.port` | SMTP server configuration |
+| `spring.data.redis.host` / `spring.data.redis.port` | Redis connection settings |
+| `spring.mail.host` / `spring.mail.port` | SMTP server settings |
 | `spring.mail.username` / `spring.mail.password` | SMTP credentials |
-| `app.jwt.secret` | JWT signing secret; নিরাপদ ও গোপন রাখুন |
-| `app.jwt.expiration-ms` | JWT token-এর মেয়াদ (milliseconds) |
-| `app.otp.ttl-seconds` | OTP-এর মেয়াদ (seconds) |
+| `app.jwt.secret` | JWT signing secret; keep it secure |
+| `app.jwt.expiration-ms` | JWT token lifetime in milliseconds |
+| `app.otp.ttl-seconds` | OTP lifetime in seconds |
 
-4. Application চালু করুন:
+4. Start the application:
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
-Windows-এ চালাতে:
+On Windows:
 
 ```bat
 mvnw.cmd spring-boot:run
 ```
 
-Flyway application startup-এর সময় `src/main/resources/db/migration`-এ থাকা migration-গুলো প্রয়োগ করে।
+Flyway applies the SQL migrations in `src/main/resources/db/migration` during application startup.
 
-## Build ও test
+## Build and Test
 
 ```bash
 ./mvnw clean verify
 ```
 
-## API-এর প্রধান অংশ
+## Main API Areas
 
-| Base path | কার্যক্রম |
+| Base path | Functionality |
 | --- | --- |
-| `/api/auth` | Registration request, OTP verification, login, profile ও password operations, logout |
-| `/api/users` | Current user profile, user list ও user update |
-| `/api/v1/events` | Upcoming/past events, event creation ও deletion |
-| `/api/competitions` | Competition management ও competition registration |
-| `/api/workshop` | Workshop management ও workshop registration |
+| `/api/auth` | Registration requests, OTP verification, login, profile and password operations, and logout |
+| `/api/users` | Current user profile, user listing, and user updates |
+| `/api/v1/events` | Upcoming and past events, event creation, and deletion |
+| `/api/competitions` | Competition management and competition registration |
+| `/api/workshop` | Workshop management and workshop registration |
 
-Springdoc OpenAPI দিয়ে API documentation তৈরি করা হয়। Swagger UI এবং OpenAPI JSON-এর path `springdoc.swagger-ui.path` ও `springdoc.api-docs.path` properties দিয়ে নির্ধারিত হয়।
+API documentation is generated with Springdoc OpenAPI. The Swagger UI and OpenAPI JSON paths are configured with the `springdoc.swagger-ui.path` and `springdoc.api-docs.path` properties.
 
-## Project structure
+## Project Structure
 
 ```text
 src/main/java/com/ku/router/
-├── config/       # Security, JWT, Redis ও application configuration
+├── config/       # Security, JWT, Redis, and application configuration
 ├── controller/   # REST API controllers
-├── dto/          # Request/response data transfer objects
+├── dto/          # Request and response data transfer objects
 ├── entity/       # JPA entities
 ├── repository/   # Data access layer
 ├── service/      # Business logic
@@ -87,6 +87,6 @@ src/main/resources/
 └── application.properties
 ```
 
-## Configuration security
+## Configuration Security
 
-Real database, SMTP, Redis credentials বা JWT secret-গুলো source control-এ commit করবেন না। Local development এবং deployment-এ নিরাপদ configuration/secrets ব্যবহার করুন।
+Do not commit real database, SMTP, or Redis credentials, or JWT secrets, to source control. Use secure configuration and secret management for local development and deployment.
