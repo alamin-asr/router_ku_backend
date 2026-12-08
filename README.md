@@ -38,6 +38,17 @@ The Maven Wrapper is included, so a separate Maven installation is not required.
 | `app.jwt.expiration-ms` | JWT token lifetime in milliseconds |
 | `app.otp.ttl-seconds` | OTP lifetime in seconds |
 
+Set sensitive values as environment variables instead of storing them in `application.properties`:
+
+```bash
+export DB_PASSWORD='your-postgres-password'
+export GMAIL_USERNAME='your-email@gmail.com'
+export GMAIL_APP_PASSWORD='your-gmail-app-password'
+export JWT_SECRET='a-long-random-secret'
+```
+
+For Gmail, use a Google App Password. The normal Gmail account password may not work.
+
 4. Start the application:
 
 ```bash
